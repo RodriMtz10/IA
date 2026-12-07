@@ -1,0 +1,5 @@
+pygame
+scikit-learn
+matplotlib
+numpy
+joblib
