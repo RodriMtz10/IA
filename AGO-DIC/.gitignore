@@ -1,2 +1,14 @@
 __pycache__/
 *.pyc
+
+# Datos y salidas generadas (las fotos de personas no se suben)
+dataset/
+dataset_procesado/
+dataset_prueba/
+dataset_prueba_procesado/
+dataset_descarga/
+lfw/
+embeddings*.npz
+modelo_caras.joblib
+resultados/
+*.keras

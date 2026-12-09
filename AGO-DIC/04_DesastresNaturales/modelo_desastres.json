@@ -1,0 +1,17 @@
+{
+  "clases": [
+    "incendio",
+    "inundacion",
+    "desastre_terrestre",
+    "infraestructura_danada",
+    "sin_desastre"
+  ],
+  "nombres": {
+    "incendio": "Incendio",
+    "inundacion": "Inundación",
+    "desastre_terrestre": "Desastre terrestre",
+    "infraestructura_danada": "Infraestructura dañada",
+    "sin_desastre": "Sin desastre"
+  },
+  "tam": 160
+}

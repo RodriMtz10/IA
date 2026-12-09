@@ -1,0 +1,7 @@
+tensorflow>=2.16
+opencv-python
+numpy
+matplotlib
+scikit-learn
+pillow
+huggingface_hub

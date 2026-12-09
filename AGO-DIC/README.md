@@ -6,6 +6,9 @@ Proyectos de la materia de Inteligencia Artificial del periodo agosto–diciembr
 |---|----------|--------|---------|
 | 01 | Esquivar IA – Árbol de Decisión | `DecisionTreeClassifier` | [01_EsquivarIA_ArbolDecision](01_EsquivarIA_ArbolDecision/) |
 | 02 | Esquivar IA – Red Neuronal | `MLPClassifier` | [02_EsquivarIA_RedNeuronal](02_EsquivarIA_RedNeuronal/) |
+| 03 | Reconocimiento facial en tiempo real | YuNet + SFace (embeddings) + clasificador | [03_ReconocimientoFacial](03_ReconocimientoFacial/) |
+| 04 | Desastres naturales en tiempo real | MobileNetV2 (transfer learning) | [04_DesastresNaturales](04_DesastresNaturales/) |
+| 05 | Generación de imágenes con fine-tuning + interfaz | Pendiente | — |
 
 ## Proyectos 01 y 02: el mismo juego, dos modelos
 
@@ -24,3 +27,17 @@ Ambos parten del cascarón del profesor (`juego_pygame_esquivar_centro.py`): el 
 Referencia de la prueba: quedarse quieto dura 1.5 s y el jugador imitado 7.7 s.
 
 Ambos entrenan dando más peso a los momentos de peligro, sin los frames previos a cada choque y compensando el tiempo de reacción del jugador. Así, más datos hacen a la IA mejor y no más torpe (ver la documentación de cada proyecto).
+
+## Proyectos 03 y 04: reconocimiento de imágenes
+
+Los dos reutilizan redes ya entrenadas, pero de forma distinta:
+
+| | 03 Caras | 04 Desastres |
+|---|---|---|
+| Qué reconoce | Quién es cada persona | Tipo de desastre en la escena |
+| Red preentrenada | SFace: entrenada con millones de caras para describir identidades | MobileNetV2: entrenada con ImageNet (objetos) |
+| Qué se entrena con el dataset | Un clasificador sobre los embeddings de 128 números | Capa nueva + **fine-tuning** de las últimas capas |
+| Dataset | Propio (cámara o fotos) + "Otros" de LFW | Público en Hugging Face (MIT) |
+| Tiempo real | Cámara, video, imagen | Cámara, video, imagen, pantalla |
+
+En el 03 se empezó con MobileNetV2, pero con pocas fotos de una sola sesión aprendía la cámara y no la cara. SFace está entrenada específicamente para distinguir personas, así que generaliza a fotos de otros días.
